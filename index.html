@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fragili</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow: hidden; /* wichtig für Herzen */
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .mainFrame {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+      }
+      .baseLine {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        height: 600px;
+        width: 900px;
+        background: rgba(80, 0, 40, 0.75);
+        box-shadow: 0 0 40px rgba(255, 0, 100, 0.6);
+      }
+
+      .card {
+        text-align: center;
+        color: white;
+      }
+
+      .buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+      }
+
+      #yesBtn {
+        background-color: #ff4e50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+      }
+
+      #noBtn {
+        position: relative;
+        background-color: #555;
+        color: white;
+        border: none;
+        border-radius: 8px;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.7);
+        transform: rotate(45deg);
+        animation: float 10s infinite ease-in;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -10px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: -10px;
+        top: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(45deg);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(45deg);
+          opacity: 0;
+        }
+      }
+      .purin {
+        position: absolute;
+        width: 120px;
+        animation: floatPurin 4s ease-in-out infinite;
+      }
+
+      .purin.left {
+        bottom: 40px;
+        left: 60px;
+      }
+      .purin.up {
+        top: 40px;
+        left: 60px;
+        animation-delay: 1s;
+      }
+      .purin.down {
+        bottom: 40px;
+        right: 60px;
+        animation-delay: 3s;
+      }
+
+      .purin.right {
+        top: 40px;
+        right: 60px;
+        animation-delay: 2s;
+      }
+
+      @keyframes floatPurin {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .purin.surprise {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+        width: 160px;
+
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+        pointer-events: none;
+
+        transition: all 0.4s ease-out;
+      }
+
+      .purin.surprise.show {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      /* Overlay */
+      #happyOverlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 192, 203, 0.85);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      #happyOverlay.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Inhalt */
+      .happyContent {
+        text-align: center;
+        animation: popIn 0.5s ease-out;
+      }
+
+      .happyContent h1 {
+        color: #8b004f;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      /* Herz */
+      .heartBig {
+        font-size: 3rem;
+        animation: floatHeart 1.5s ease-in-out infinite;
+        margin-bottom: 10px;
+      }
+
+      /* Pompompurin */
+      .happyPurin {
+        width: 320px;
+        max-width: 80vw;
+      }
+
+      /* Animationen */
+      @keyframes popIn {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      #bigMouse {
+        transition: transform 2s ease-in-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="heart" style="left: 5%; animation-delay: 1s"></div>
+    <div class="heart" style="left: 10%; animation-delay: 0s"></div>
+    <div class="heart" style="left: 30%; animation-delay: 2s"></div>
+    <div class="heart" style="left: 50%; animation-delay: 4s"></div>
+    <div class="heart" style="left: 70%; animation-delay: 1s"></div>
+    <div class="heart" style="left: 90%; animation-delay: 3s"></div>
+    <div class="heart" style="left: 20%; animation-delay: 2s"></div>
+    <div class="heart" style="left: 40%; animation-delay: 4s"></div>
+    <div class="heart" style="left: 60%; animation-delay: 2s"></div>
+    <div class="heart" style="left: 80%; animation-delay: 2s"></div>
+    <div class="heart" style="left: 95%; animation-delay: 1s"></div>
+    <div class="mainFrame">
+      <div class="baseLine">
+        <img src="images/Pompompurin01.webp" class="purin up" />
+        <img src="images/Pompompurin01.webp" class="purin right" />
+        <img src="images/Pompompurin01.webp" class="purin left" />
+        <img src="images/Pompompurin01.webp" class="purin down" />
+        <img
+          id="purinSurprise"
+          src="images/Happy_Pompompurin.webp"
+          alt="Pompompurin"
+          class="purin surprise" />
+
+        <div class="card">
+          <h1 id="question">Willst du mein Valentinstagsschatz sein? 💖</h1>
+
+          <div class="buttons">
+            <button id="yesBtn">Ja 💘</button>
+            <button id="noBtn">Nein 🙃</button>
+          </div>
+
+          <p id="response"></p>
+        </div>
+      </div>
+    </div>
+    <!-- HAPPY POMPOMPURIN OVERLAY -->
+    <div id="happyOverlay">
+      <div class="happyContent">
+        <h1>YUHU! Beste Entscheidung 💖</h1>
+
+        <div class="heartBig">❤️</div>
+
+        <img
+          src="images/Happy_Pompompurin.webp"
+          alt="Happy Pompompurin"
+          class="happyPurin" />
+      </div>
+    </div>
+    <!-- Große Maus -->
+    <div
+      id="bigMouse"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 150px;
+        height: 150px;
+        background: url(&quot;images/Pompompurin_working_out.webp&quot;)
+          no-repeat center/contain;
+        z-index: 1000;
+        pointer-events: none;
+        transition: transform 2s ease-in-out;
+      "></div>
+
+    <script>
+      "use strict";
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const response = document.getElementById("response");
+      const overlay = document.getElementById("happyOverlay");
+      // Texte unter dem "Nein"-Button
+      const noTexts = [
+        "Haha das war bestimmt nur ausversehen 😅",
+        "Huch? 🤔",
+        "Schon wieder?",
+        "Ich bin ganz klein, es kann kein zufall sein...",
+        "HEEEEEY",
+        "DOBBY!!",
+        "Gleich werd ich Sauer!!",
+        "hehe ich bin GAAANZ KLEIN",
+        "Triffst mich nicht",
+      ];
+      let noClickCount = 0;
+      const bigMouse = document.getElementById("bigMouse");
+      noBtn.addEventListener("click", () => {
+        var _a, _b, _c, _d, _e, _f;
+        // 1. "Nein"-Button kleiner machen
+        const currentScaleNo = parseFloat(
+          (_c =
+            (_b =
+              (_a = getComputedStyle(noBtn).transform.split("(")[1]) === null ||
+              _a === void 0
+                ? void 0
+                : _a.split(")")[0]) === null || _b === void 0
+              ? void 0
+              : _b.split(",")[0]) !== null && _c !== void 0
+            ? _c
+            : "1",
+        );
+        const newScaleNo = Math.max(currentScaleNo - 0.1, 0.05); // minimal
+        noBtn.style.transform = `scale(${newScaleNo})`;
+        // 2. "Ja"-Button größer machen
+        const currentScaleYes = parseFloat(
+          (_f =
+            (_e =
+              (_d = getComputedStyle(yesBtn).transform.split("(")[1]) ===
+                null || _d === void 0
+                ? void 0
+                : _d.split(")")[0]) === null || _e === void 0
+              ? void 0
+              : _e.split(",")[0]) !== null && _f !== void 0
+            ? _f
+            : "1",
+        );
+        const newScaleYes = Math.min(currentScaleYes + 0.1, 2.5);
+        yesBtn.style.transform = `scale(${newScaleYes})`;
+        // 3. Text unter "Nein"-Button ändern
+        response.textContent = noTexts[noClickCount % noTexts.length];
+        noClickCount++;
+        // 4. Wenn "Nein"-Button minimal, Maus erscheint und klickt "Ja"
+        if (newScaleNo <= 0.05) {
+          response.textContent = "Ist schon gut pupsi, ich helfe dir 😎";
+          // Maus sichtbar machen
+          bigMouse.style.display = "block";
+          // Maus auf Ja-Button bewegen
+          const rect = yesBtn.getBoundingClientRect();
+          bigMouse.style.transform = `translate(${rect.left - 60}px, ${rect.top - 50}px)`; // Maus zentrieren
+          // Nach 2 Sekunden "Ja"-Klick simulieren
+          setTimeout(() => {
+            yesBtn.click();
+            // Maus wieder verschwinden lassen
+            bigMouse.style.display = "none";
+          }, 2000);
+        }
+      });
+      response.style.marginTop = "50px"; // z.B. 50px Abstand nach oben
+      // Beim Klicken auf "Ja"
+      yesBtn.addEventListener("click", () => {
+        response.textContent = "💖 Jaaaa! Beste Entscheidung ever 💖";
+        overlay.classList.add("show");
+      });
+    </script>
+  </body>
+</html>
